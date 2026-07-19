@@ -1,0 +1,44 @@
+---
+- name: Administrar servidores Docker con Ansible
+  hosts: docker
+  gather_facts: true
+
+  tasks:
+    - name: Mostrar el nombre del host
+      debug:
+        msg: "El nombre del host es: {{ ansible_hostname }}"
+
+    - name: Mostrar el sistema operativo
+      debug:
+        msg: "Sistema operativo: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Crear el directorio /tmp/ansible-demo
+      file:
+        path: /tmp/ansible-demo
+        state: directory
+
+    - name: Crear el archivo info.txt
+      file:
+        path: /tmp/ansible-demo/info.txt
+        state: touch
+
+    - name: Escribir el nombre del servidor y el sistema operativo en info.txt
+      copy:
+        dest: /tmp/ansible-demo/info.txt
+        content: |
+          Servidor: {{ inventory_hostname }}
+          Sistema operativo: {{ ansible_distribution }} {{ ansible_distribution_version }}
+
+    - name: Crear los directorios logs, backup y config mediante un loop
+      file:
+        path: "/tmp/ansible-demo/{{ item }}"
+        state: directory
+      loop:
+        - logs
+        - backup
+        - config
+
+    - name: Mostrar un mensaje unicamente cuando el sistema operativo sea Ubuntu
+      debug:
+        msg: "Este servidor ejecuta Ubuntu"
+      when: ansible_distribution == "Ubuntu"
