@@ -10,7 +10,7 @@ uno, usando la conexión `docker` de Ansible (sin necesidad de SSH).
 ## Estructura del proyecto
 
 ```text
-ansible-lab/
+SegundoParcial-Sevidores-Ansible/
 ├── docker-compose.yml
 ├── inventory.ini
 ├── playbook.yml
